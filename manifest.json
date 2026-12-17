@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "d51e347e-49c7-4741-91ae-7e19825b02ac",
+    "name": "Jellyfin Wrapped",
+    "owner": "WinstoneDev",
+    "overview": "Mon ann\u00e9e Jellyfin",
+    "description": "Bilan personnel avec Playback Reporting et File Transformation",
+    "category": "Administration",
+    "versions": [
+      {
+        "version": "0.2.0.0",
+        "changelog": "Accueil et invitation de d\u00e9cembre",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/WinstoneDev/Jellyfin-Wrapped/releases/download/v0.2.0/Wrapped_0.2.0.0.zip",
+        "checksum": "e570155210c969fe109bbaa4c3eefb62",
+        "timestamp": "2026-12-17T09:10:00Z"
+      }
+    ]
+  }
+]
