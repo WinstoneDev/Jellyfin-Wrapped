@@ -8,6 +8,14 @@
     "category": "Administration",
     "versions": [
       {
+        "version": "0.3.1.0",
+        "changelog": "Automatic language selection for English, French, German and Spanish",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/WinstoneDev/Jellyfin-Wrapped/releases/download/v0.3.1/Wrapped_0.3.1.0.zip",
+        "checksum": "ee22853fc2de416ec0b0c4f0972f3aad",
+        "timestamp": "2026-12-17T10:35:25Z"
+      },
+      {
         "version": "0.3.0.0",
         "changelog": "Animated stories, pause, touch and keyboard navigation, and a year-end summary",
         "targetAbi": "12.4.0.0",
