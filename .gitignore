@@ -1,0 +1,6 @@
+﻿bin/
+obj/
+demo.html
+*.zip
+*.db
+*.user

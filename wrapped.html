@@ -1,0 +1,29 @@
+﻿<div id="jwPage" data-role="page" class="page type-interior pluginConfigurationPage" data-controller="__plugin/wrapped.js">
+<style>
+#jwPage .jw{max-width:900px;margin:auto;padding:5vh 4%;font:16px/1.45 system-ui;color:#faf8ff}
+.jw header,.jw .line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.jw header{font-weight:850;letter-spacing:2px;font-size:13px;margin-bottom:22px}
+.jw select{background:#242136;color:white;font:inherit;border:1px solid #736986;padding:9px 14px;border-radius:20px}
+.jw .cover{background:repeating-radial-gradient(circle at 102% 124%,transparent 0 15px,#ffffff40 16px 17px,transparent 18px 26px),linear-gradient(115deg,#36128e,#8139ee 64%,#f477ad);border-radius:26px;padding:5%;overflow:hidden}
+.jw h1{font-size:clamp(38px,7vw,86px);letter-spacing:-.06em;line-height:1;margin:20px 0;color:#e0ff83}
+.jw .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;margin-top:16px}
+.jw article{background:#201c31;border-radius:24px;padding:24px;min-width:0}
+.jw h2{margin:0 0 18px;font-size:21px;letter-spacing:-.03em}
+.jw .line{padding:10px 0;border-top:1px solid #ffffff20;font-size:14px}
+.jw b{white-space:nowrap;color:#e0ff83}.jw span{overflow-wrap:anywhere}
+.jw .chart{display:flex;gap:2%;height:160px;align-items:end;margin:18px 0}
+.jw .chart div{flex:1;background:#ae88ff;border-radius:5px 5px 0 0;text-align:center;position:relative}
+.jw .chart small{position:absolute;top:100%;left:0;right:0;color:#ded6f5}
+.jw footer{margin-top:24px;color:#beb6d2;font-size:13px}
+</style>
+<section class="jw">
+<header>◢ &nbsp; JELLYFIN WRAPPED <select aria-label="Année"></select></header>
+<div role="status"></div>
+<div class="report" hidden>
+<div class="cover">TON ANNÉE EN LECTURES<h1></h1><div class="summary"></div></div>
+<div class="grid">
+<article><h2>Au fil des mois</h2><div class="peak"></div><div class="chart"></div></article>
+<article><h2>Ton top 5 par durée</h2><div class="top"></div></article>
+</div></div>
+<footer>Source · Playback Reporting. Les durées incluent les relectures et dépendent de l’historique conservé. Chaque séance est attribuée à sa date de début.</footer>
+</section></div>
