@@ -31,6 +31,7 @@
         "checksum": "e570155210c969fe109bbaa4c3eefb62",
         "timestamp": "2026-12-17T09:10:00Z"
       }
-    ]
+    ],
+    "imageUrl": "https://raw.githubusercontent.com/WinstoneDev/Jellyfin-Wrapped/main/assets/wrapped.png"
   }
 ]
