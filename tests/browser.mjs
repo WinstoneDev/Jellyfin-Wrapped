@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 const read=f=>fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'');
 const js=read('wrapped.js')+'\nconst template='+JSON.stringify(read('wrapped.html'))+';\n'+read('home.js');
-const html=`<!doctype html><meta charset="utf-8"><body><div id="indexPage">Accueil</div><script type="module">
+const html=`<!doctype html><meta charset="utf-8"><body><div id="indexPage">Home</div><script type="module">
 let user='example', month=10;
 window.ApiClient={getCurrentUserId:()=>user,serverId:()=>'demo',getUrl:x=>x,ajax:async()=>[{Month:1,Day:'2026-01-01',Seconds:7200,Kind:'Movie',Title:user}]};
 Date.prototype.getMonth=()=>month;

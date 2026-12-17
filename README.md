@@ -1,107 +1,111 @@
 <div align="center">
-  <img src="assets/logo.svg" width="112" alt="Logo Jellyfin Wrapped">
+  <img src="assets/logo.svg" width="112" alt="Jellyfin Wrapped logo">
   <h1>Jellyfin Wrapped</h1>
-  <p>Ton année de films, séries et musique en six stories animées.</p>
+  <p>Your year in movies, TV shows and music in six animated stories.</p>
 
 [![Version](https://img.shields.io/github/v/release/WinstoneDev/Jellyfin-Wrapped?include_prereleases&label=version&color=7546ff)](https://github.com/WinstoneDev/Jellyfin-Wrapped/releases)
-[![Étoiles](https://img.shields.io/github/stars/WinstoneDev/Jellyfin-Wrapped?style=flat&label=stars&color=dfff68)](https://github.com/WinstoneDev/Jellyfin-Wrapped/stargazers)
-[![Téléchargements](https://img.shields.io/github/downloads/WinstoneDev/Jellyfin-Wrapped/total?label=t%C3%A9l%C3%A9chargements&color=ff96c9)](https://github.com/WinstoneDev/Jellyfin-Wrapped/releases)
-[![Licence MIT](https://img.shields.io/badge/licence-MIT-23bda8)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/WinstoneDev/Jellyfin-Wrapped?style=flat&label=stars&color=dfff68)](https://github.com/WinstoneDev/Jellyfin-Wrapped/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/WinstoneDev/Jellyfin-Wrapped/total?label=downloads&color=ff96c9)](https://github.com/WinstoneDev/Jellyfin-Wrapped/releases)
+[![MIT License](https://img.shields.io/badge/license-MIT-23bda8)](LICENSE)
 [![Jellyfin 12.4.0](https://img.shields.io/badge/Jellyfin-12.4.0-258cd1)](https://jellyfin.org/)
 
-[Installation](#installation) · [Utilisation](#utilisation) · [Dépannage](#dépannage) · [Développement](#développement)
+[Installation](#installation) · [Using Wrapped](#using-wrapped) · [Troubleshooting](#troubleshooting) · [Development](#development)
 
-<img src="assets/cover.png" width="30%" alt="Ouverture du bilan annuel">
-<img src="assets/time.png" width="30%" alt="Durée et jours actifs">
-<img src="assets/months.png" width="30%" alt="Activité mensuelle">
+<img src="assets/cover.png" width="30%" alt="Opening story">
+<img src="assets/time.png" width="30%" alt="Playback time and active days">
+<img src="assets/months.png" width="30%" alt="Monthly playback chart">
 
-*Aperçu sur données fictives · Interface en français*
+*Preview with sample data*
 </div>
 
-Chaque compte retrouve son bilan sur l’accueil de Jellyfin Web avec **Mon Wrapped**. En décembre, une invitation apparaît une fois par compte, serveur, navigateur et année. Tu peux revoir les années précédentes tant que le serveur conserve leur historique.
+Open **My Wrapped** on the Jellyfin Web home screen to see your personal recap. In December, each account gets one invitation per server, browser and year. You can revisit earlier years as long as your server retains the history.
 
 ## Installation
 
-La version expérimentale 0.3.0 cible **Jellyfin Server 12.4.0**. Il faut un compte administrateur pour installer les extensions. Les utilisateurs accèdent ensuite à leur propre bilan depuis l’accueil.
+The 0.3.1 prerelease targets **Jellyfin Server 12.4.0**. An administrator installs the plugins once for everyone.
 
-### 1. Activer l’historique
+### 1. Enable playback history
 
-Dans le tableau de bord, ouvre **Extensions → Catalogue** et installe [Playback Reporting](https://github.com/jellyfin/jellyfin-plugin-playbackreporting). Règle la conservation des données pour couvrir la période souhaitée. Le suivi commence à l’activation du plugin.
+Open **Dashboard → Plugins → Catalog** and install [Playback Reporting](https://github.com/jellyfin/jellyfin-plugin-playbackreporting). Set the retention period to cover the years you want to review. Tracking starts when the plugin becomes active.
 
-### 2. Ajouter le catalogue Wrapped
+### 2. Add the Wrapped repository
 
-Dans **Extensions → Dépôts**, ajoute un dépôt nommé **Jellyfin Wrapped** avec cette URL et enregistre.
+Under **Plugins → Repositories**, add **Jellyfin Wrapped** with the following URL and save.
 
 ```text
 https://raw.githubusercontent.com/WinstoneDev/Jellyfin-Wrapped/main/manifest.json
 ```
 
-Retourne au catalogue, ouvre **Jellyfin Wrapped** et installe la version compatible avec ton serveur. Garde le dépôt pour recevoir les mises à jour.
+Return to the catalog, select **Jellyfin Wrapped** and install the compatible version. Keep the repository enabled for updates.
 
-### 3. Afficher le bouton sur l’accueil
+### 3. Enable home screen access
 
-1. Installe [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) en suivant le guide de son dépôt. Cette extension permet à Wrapped de charger son interface dans Jellyfin Web.
-2. Redémarre Jellyfin après les installations. Sur TrueNAS ou Docker, redémarre l’application Jellyfin.
-3. Recharge la page avec **Ctrl + Maj + R** et ouvre **Mon Wrapped** en bas à droite. Si le bouton manque, applique la règle manuelle ci-dessous.
+1. Follow the [File Transformation installation guide](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) to load Wrapped in Jellyfin Web.
+2. Restart Jellyfin. On TrueNAS or Docker, restart the Jellyfin app or container.
+3. Hard-refresh with **Ctrl + Shift + R** and select **My Wrapped** in the bottom right corner. If the button is missing, see [Troubleshooting](#troubleshooting).
 
-Les administrateurs peuvent aussi ouvrir **Extensions → Mes extensions → Jellyfin Wrapped** pour accéder à leur propre bilan.
+Administrators can also open their own recap under **Plugins → My Plugins → Jellyfin Wrapped**.
 
-## Utilisation
+## Using Wrapped
 
-Le bilan présente l’année choisie, la durée de lecture et les jours actifs, la répartition par type, le mois record, le classement des titres et un résumé final.
+The six stories cover your year, playback time and active days, favorite category, busiest month, top titles and final summary.
 
-| Action | Commande |
+| Action | Control |
 | --- | --- |
-| Avancer ou revenir | Balaye horizontalement, touche un côté de la story ou utilise ← et → |
-| Aller directement à un écran | Sélectionne une barre de progression en haut |
-| Faire une pause | Appuie sur le bouton de pause |
-| Changer d’année | Ouvre le sélecteur en haut |
-| Recommencer | Choisis **Revoir mon année** sur le dernier écran |
+| Move between stories | Swipe, tap either side or press ← or → |
+| Jump to a story | Select a progress bar at the top |
+| Pause or resume | Select the playback button |
+| Change years | Use the year selector |
+| Start again | Select **Replay my year** on the final story |
 
-Si ton appareil demande de réduire les animations, le bilan démarre en pause et tu peux avancer à ton rythme.
+With reduced motion enabled, stories start paused.
 
-## Dépannage
+### Language
 
-### Le bouton manque sur l’accueil
+Starting with 0.3.1, Wrapped uses the first supported language in the browser’s preferred language list on each device. This usually follows the operating system. English, French, German and Spanish are available, with English as the fallback. Reload after changing language preferences. Media titles keep their library names.
 
-Vérifie que File Transformation est actif et que tu utilises le client web servi par ton serveur. Certaines applications natives embarquent leur propre interface.
+## Troubleshooting
 
-Si le chargement automatique échoue, ajoute une transformation de texte dans File Transformation pour `index.html`. Recherche `</body>` et utilise le remplacement suivant.
+### Missing button or outdated interface
+
+Check that File Transformation is active and that you are using Jellyfin Web served by your server. Some native clients bundle their own interface.
+
+If automatic loading fails, add a text transformation for `index.html`. Find `</body>` and replace it with the following HTML.
 
 ```html
-<script type="module" src="../Wrapped/ui.js?v=030"></script></body>
+<script type="module" src="../Wrapped/ui.js?v=0310"></script></body>
 ```
 
-Si une règle modifie déjà cette balise, insère uniquement le script avant sa balise de fermeture en conservant les autres scripts. Pour une ancienne règle Wrapped, actualise la valeur de `v` dans le script existant. Enregistre et force le rechargement du navigateur.
+If a rule already handles this tag, keep existing scripts such as Spotlight and insert the Wrapped script before the closing tag. When upgrading an existing manual installation, change only the Wrapped query string to `?v=0310` after the new version is active. Save and hard-refresh the browser.
 
-### Le bilan est vide
+### Empty recap
 
-Vérifie l’année sélectionnée, les lectures du compte et la conservation des données dans Playback Reporting. Les séances antérieures au suivi ou déjà purgées sont irrécupérables depuis cette base.
+Check the selected year, the account’s playback history and the retention period in Playback Reporting. Wrapped cannot recover deleted sessions or activity from before tracking began.
 
-### Les totaux diffèrent de mes attentes
+### Unexpected totals
 
-Les relectures comptent. Chaque séance est attribuée à sa date de début telle que Playback Reporting l’enregistre. Les titres identiques du même type sont regroupés et chaque épisode est classé individuellement. Les durées affichées sont arrondies à la minute inférieure à partir de 60 secondes.
+Replays count. Each session belongs to its recorded start date. Titles with the same name and media type are grouped together. Episodes rank individually. Durations of at least one minute round down to whole minutes.
 
-## Confidentialité
+## Privacy
 
-Le serveur ouvre `playback_reporting.db` en lecture seule. La route authentifiée `GET /Wrapped/{year}` utilise l’identité de la session et renvoie ses agrégats journaliers. L’interface calcule les classements dans le navigateur. Les données de lecture restent entre le navigateur et le serveur Jellyfin. Le navigateur mémorise localement l’affichage de l’invitation de décembre.
+The server opens `playback_reporting.db` in read-only mode. The authenticated `GET /Wrapped/{year}` endpoint returns daily aggregates for the signed-in user. The browser calculates rankings locally. Playback data stays between the client and the Jellyfin server. Local storage records whether the December invitation has appeared.
 
-## Développement
+## Development
 
-Avec Node.js 22+ et le SDK .NET 10, à la racine du dépôt, lance les commandes suivantes.
+From the repository root, use Node.js 22+ and the .NET 10 SDK.
 
 ```sh
 node demo.mjs
 dotnet build Wrapped.csproj -c Release
 ```
 
-Ouvre `demo.html` dans ton navigateur pour essayer les stories hors ligne. La compilation produit `bin/Release/net10.0/Wrapped.dll`.
+Open `demo.html` in a browser to preview the stories offline. The build produces `bin/Release/net10.0/Wrapped.dll`.
 
-- `dotnet run --project tests` vérifie sous Windows les périodes, les totaux et l’isolation des comptes avec SQLite.
-- `node tests/browser.mjs test.html` génère un scénario web avec deux comptes simulés. Ouvre le fichier dans Chrome et vérifie que le corps du document porte `data-result="passed"`.
+- Run `dotnet run --project tests` on Windows to check date boundaries, totals and account isolation with SQLite.
+- Run `node tests/browser.mjs test.html` to generate a two-account simulation. Open the file in Chrome and check that the body has `data-result="passed"`.
 
-Pour signaler un problème, ouvre un [ticket](https://github.com/WinstoneDev/Jellyfin-Wrapped/issues) avec les versions du serveur, du client et des extensions. Masque les informations personnelles sur les captures.
+[Report an issue](https://github.com/WinstoneDev/Jellyfin-Wrapped/issues) with your server, client and plugin versions. Remove personal information from screenshots.
 
-## Licence
+## License
 
-[MIT](LICENSE) © 2026 WinstoneDev. Projet communautaire indépendant de Jellyfin.
+[MIT](LICENSE) © 2026 WinstoneDev. This community project is independent of Jellyfin.

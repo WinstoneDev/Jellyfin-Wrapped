@@ -3,13 +3,13 @@
     "guid": "d51e347e-49c7-4741-91ae-7e19825b02ac",
     "name": "Jellyfin Wrapped",
     "owner": "WinstoneDev",
-    "overview": "Mon ann\u00e9e Jellyfin",
-    "description": "Six stories anim\u00e9es par compte avec Playback Reporting et File Transformation",
+    "overview": "Your year on Jellyfin",
+    "description": "Six personal stories powered by Playback Reporting and File Transformation",
     "category": "Administration",
     "versions": [
       {
         "version": "0.3.0.0",
-        "changelog": "Stories anim\u00e9es, pause, navigation tactile et clavier, r\u00e9sum\u00e9 annuel",
+        "changelog": "Animated stories, pause, touch and keyboard navigation, and a year-end summary",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://github.com/WinstoneDev/Jellyfin-Wrapped/releases/download/v0.3.0/Wrapped_0.3.0.0.zip",
         "checksum": "e1ece1b64513e9493eb92d4651b95c8d",
@@ -17,7 +17,7 @@
       },
       {
         "version": "0.2.0.0",
-        "changelog": "Accueil et invitation de d\u00e9cembre",
+        "changelog": "Home screen access and a December invitation",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://github.com/WinstoneDev/Jellyfin-Wrapped/releases/download/v0.2.0/Wrapped_0.2.0.0.zip",
         "checksum": "e570155210c969fe109bbaa4c3eefb62",

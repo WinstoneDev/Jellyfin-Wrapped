@@ -1,5 +1,6 @@
 // Runs in the web client served by this Jellyfin server.
 const dialog=document.createElement('dialog');
+dialog.lang=language;
 dialog.className='jw-dialog';
 dialog.style.cssText='padding:0;border:none;border-radius:22px;background:#15102b';
 const button=(text,action)=>{
@@ -13,7 +14,8 @@ function clearReport(){
     dialog.replaceChildren();
 }
 const close=()=>{dialog.close();clearReport()};
-const launch=button('Mon Wrapped',()=>openReport());
+const launch=button(t.launch,()=>openReport());
+launch.lang=language;
 launch.style.cssText+=';position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;z-index:99;box-shadow:0 2px 20px #0005';
 let account='';
 function openReport(){
@@ -58,10 +60,10 @@ function syncHome(){
         if(localStorage.getItem(key))return;
         const box=document.createElement('div');
         box.style.cssText='color:white;max-width:620px;padding:clamp(24px,6vw,72px);background:linear-gradient(125deg,#39168b,#932bc6);font:18px system-ui';
-        box.innerHTML='<strong>JELLYFIN WRAPPED · '+now.getFullYear()+'</strong><h2 style="font-size:clamp(32px,5vw,58px);letter-spacing:-.04em;margin:24px 0">Ton année sur Jellyfin</h2><p>Découvre tes titres préférés et tes mois les plus actifs. Retrouve ton bilan à tout moment avec « Mon Wrapped » sur l’accueil.</p>';
-        const later=button('Plus tard',close);
+        box.innerHTML='<strong>JELLYFIN WRAPPED · '+now.getFullYear()+'</strong><h2 style="font-size:clamp(32px,5vw,58px);letter-spacing:-.04em;margin:24px 0">'+t.title+'</h2><p>'+t.invite+'</p>';
+        const later=button(t.later,close);
         later.style.background='white';
-        box.append(button('Voir mon bilan',openReport),later);
+        box.append(button(t.view,openReport),later);
         dialog.replaceChildren(box);dialog.showModal();
         localStorage.setItem(key,'1');
     }catch{ /* The manual button remains available without local storage. */ }

@@ -14,7 +14,7 @@ public class Plugin(IApplicationPaths paths, IXmlSerializer xml)
 {
     public override string Name => "Jellyfin Wrapped";
     public override Guid Id => new("d51e347e-49c7-4741-91ae-7e19825b02ac");
-    public override string Description => "Mon année en films, séries et musique";
+    public override string Description => "Your year in movies, TV shows and music";
     public IEnumerable<PluginPageInfo> GetPages()
     {
         yield return new() { Name = "Wrapped", EmbeddedResourcePath = "Wrapped.wrapped.html" };

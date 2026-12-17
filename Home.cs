@@ -47,7 +47,7 @@ public class Home(ILogger<Home> logger) : IHostedService
         var html = input.Contents;
         var pos = html.LastIndexOf("</body>", StringComparison.OrdinalIgnoreCase);
         return pos<0 || html.Contains("Wrapped/ui.js") ? html :
-            html.Insert(pos, """<script type="module" src="../Wrapped/ui.js?v=030"></script>""");
+            html.Insert(pos, """<script type="module" src="../Wrapped/ui.js?v=0310"></script>""");
     }
 }
 
