@@ -1,13 +1,18 @@
-﻿// Runs in the web client served by this Jellyfin server.
+// Runs in the web client served by this Jellyfin server.
 const dialog=document.createElement('dialog');
-dialog.style.cssText='width:min(94vw,930px);max-height:88vh;overflow:auto;background:#100e1c;color:white;border:1px solid #554879;border-radius:26px;padding:0;box-shadow:0 12px 70px #000b';
+dialog.className='jw-dialog';
+dialog.style.cssText='padding:0;border:none;border-radius:22px;background:#15102b';
 const button=(text,action)=>{
     const el=document.createElement('button');
     el.type='button'; el.textContent=text; el.onclick=action;
     el.style.cssText='background:#ddff86;color:#191430;border:none;border-radius:30px;font:600 15px system-ui;padding:11px 17px;cursor:pointer;margin:5px';
     return el;
 };
-const close=()=>{dialog.close();dialog.replaceChildren()};
+function clearReport(){
+    dialog.firstElementChild?.disposeWrapped?.();
+    dialog.replaceChildren();
+}
+const close=()=>{dialog.close();clearReport()};
 const launch=button('Mon Wrapped',()=>openReport());
 launch.style.cssText+=';position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;z-index:99;box-shadow:0 2px 20px #0005';
 let account='';
@@ -18,10 +23,13 @@ function openReport(){
     container.innerHTML=template;
     const page=container.firstElementChild;
     page.className='';page.removeAttribute('data-role');page.removeAttribute('data-controller');
-    const exit=button('Fermer',close);
-    exit.style.cssText+=';float:right;margin:14px';
-    dialog.replaceChildren(exit,page);
+    const exit=page.querySelector('.exit');
+    exit.hidden=false;
+    exit.onclick=close;
+    clearReport();
+    dialog.append(page);
     if(!dialog.open)dialog.showModal();
+    page.querySelector('.jw').focus();
     mount(page,async year=>{
         if(owner!==identity())throw Error();
         const api=window.ApiClient;
@@ -49,7 +57,7 @@ function syncHome(){
     try{
         if(localStorage.getItem(key))return;
         const box=document.createElement('div');
-        box.style.cssText='padding:clamp(24px,6vw,72px);background:linear-gradient(125deg,#39168b,#932bc6);font:18px system-ui';
+        box.style.cssText='color:white;max-width:620px;padding:clamp(24px,6vw,72px);background:linear-gradient(125deg,#39168b,#932bc6);font:18px system-ui';
         box.innerHTML='<strong>JELLYFIN WRAPPED · '+now.getFullYear()+'</strong><h2 style="font-size:clamp(32px,5vw,58px);letter-spacing:-.04em;margin:24px 0">Ton année sur Jellyfin</h2><p>Découvre tes titres préférés et tes mois les plus actifs. Retrouve ton bilan à tout moment avec « Mon Wrapped » sur l’accueil.</p>';
         const later=button('Plus tard',close);
         later.style.background='white';
@@ -58,7 +66,7 @@ function syncHome(){
         localStorage.setItem(key,'1');
     }catch{ /* The manual button remains available without local storage. */ }
 }
-dialog.addEventListener('cancel',()=>dialog.replaceChildren());
+dialog.addEventListener('cancel',clearReport);
 window.addEventListener('hashchange',syncHome);
 window.addEventListener('pageshow',syncHome);
 setInterval(syncHome,1000);

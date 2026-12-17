@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Jellyfin Wrapped">
+  <rect width="128" height="128" rx="33" fill="#5423ed"/>
+  <defs>
+    <path id="ribbon" d="M7 12 22 52 38 16 53 52 72 8 M7 12 24 12"/>
+  </defs>
+  <g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#ribbon" transform="translate(18 39) scale(1.15)" stroke="#ff98d5"/>
+    <use href="#ribbon" transform="translate(18 30) scale(1.15)" stroke="#1b0e47"/>
+    <use href="#ribbon" transform="translate(18 21) scale(1.15)" stroke="#e3ff69"/>
+  </g>
+</svg>

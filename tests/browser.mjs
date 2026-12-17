@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 const read=f=>fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'');
 const js=read('wrapped.js')+'\nconst template='+JSON.stringify(read('wrapped.html'))+';\n'+read('home.js');
 const html=`<!doctype html><meta charset="utf-8"><body><div id="indexPage">Accueil</div><script type="module">
@@ -11,7 +11,19 @@ function check(ok,msg){if(!ok)throw Error(msg)}
 check(!dialog.open && launch.isConnected,'November');
 month=11;syncHome();check(dialog.open,'December');
 dialog.querySelector('button').click();await new Promise(r=>setTimeout(r,25));
-check(dialog.textContent.includes('2 h') && dialog.textContent.includes('example'),'report');
+const find=selector=>dialog.querySelector(selector);
+check(find('.frame').dataset.step==='0','opening');
+find('.pause').click();
+check(find('.jw').hasAttribute('data-paused'),'pause');
+find('.nav button:last-child').click();
+check(find('.value').textContent.includes('2 h'),'duration');
+find('.track button:nth-child(5)').click();
+check(find('.line').textContent.includes('example'),'top title');
+find('.nav button:last-child').click();
+find('.replay').click();
+check(find('.frame').dataset.step==='0','replay');
+find('.exit').click();
+check(!dialog.open,'exit');
 close();syncHome();check(!dialog.open,'repeat');
 launch.click();check(dialog.open,'manual');
 user='second';syncHome();check(dialog.open && !dialog.textContent.includes('example'),'switch');
